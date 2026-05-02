@@ -10,6 +10,7 @@ import { type FailedFlatEntityValidation } from 'src/engine/workspace-manager/wo
 import { getEmptyFlatEntityValidationError } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/builders/utils/get-flat-entity-validation-error.util';
 import { type FlatEntityUpdateValidationArgs } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/types/universal-flat-entity-update-validation-args.type';
 import { type UniversalFlatEntityValidationArgs } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/types/universal-flat-entity-validation-args.type';
+import { validateFieldMetadataForViewFilter } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/validators/utils/validate-field-metadata-for-view-filter.util';
 
 @Injectable()
 export class FlatViewFilterValidatorService {
@@ -72,6 +73,17 @@ export class FlatViewFilterValidatorService {
         message: t`Field metadata not found`,
         userFriendlyMessage: msg`Field metadata not found`,
       });
+    } else {
+      const fieldValidation = validateFieldMetadataForViewFilter(
+        referencedFieldMetadata,
+      );
+      if (!fieldValidation.isValid) {
+        validationResult.errors.push({
+          code: ViewFilterExceptionCode.INVALID_VIEW_FILTER_DATA,
+          message: fieldValidation.errorMessage!,
+          userFriendlyMessage: fieldValidation.userFriendlyMessage,
+        });
+      }
     }
 
     if (

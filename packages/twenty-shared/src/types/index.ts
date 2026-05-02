@@ -110,6 +110,17 @@ export type {
 } from './FieldMetadataSettings';
 export { NumberDataType, DateDisplayFormat } from './FieldMetadataSettings';
 export { FieldMetadataType } from './FieldMetadataType';
+export {
+  DISPLAYABLE_FIELD_METADATA_TYPES,
+  FILTERABLE_FIELD_METADATA_TYPES,
+  RAW_JSON_FILTERABLE_FIELD_METADATA_TYPES,
+  SORTABLE_FIELD_METADATA_TYPES,
+} from './FieldMetadataCapabilities';
+export type {
+  DisplayableFieldMetadataType,
+  FilterableFieldMetadataType,
+  SortableFieldMetadataType,
+} from './FieldMetadataCapabilities';
 export type { FieldMetadataUniversalSettings } from './FieldMetadataUniversalSettings';
 export type { FieldRatingValue } from './FieldRatingValue';
 export type { FileCategory } from './FileCategory';

@@ -12,6 +12,7 @@ import { type FlatEntityUpdateValidationArgs } from 'src/engine/workspace-manage
 import { ViewSortDirection } from 'twenty-shared/types';
 import { UniversalFlatEntityValidationArgs } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/types/universal-flat-entity-validation-args.type';
 import { findManyFlatEntityByUniversalIdentifierInUniversalFlatEntityMapsOrThrow } from 'src/engine/metadata-modules/flat-entity/utils/find-many-flat-entity-by-universal-identifier-in-universal-flat-entity-maps-or-throw.util';
+import { validateFieldMetadataForViewSort } from 'src/engine/workspace-manager/workspace-migration/workspace-migration-builder/validators/utils/validate-field-metadata-for-view-sort.util';
 
 @Injectable()
 export class FlatViewSortValidatorService {
@@ -63,6 +64,15 @@ export class FlatViewSortValidatorService {
         message: t`Field metadata not found`,
         userFriendlyMessage: msg`Field metadata not found`,
       });
+    } else {
+      const fieldValidation = validateFieldMetadataForViewSort(flatFieldMetadata);
+      if (!fieldValidation.isValid) {
+        validationResult.errors.push({
+          code: ViewSortExceptionCode.INVALID_VIEW_SORT_DATA,
+          message: fieldValidation.errorMessage!,
+          userFriendlyMessage: fieldValidation.userFriendlyMessage,
+        });
+      }
     }
 
     const flatView = findFlatEntityByUniversalIdentifier({

@@ -4,3 +4,6 @@ export * from './isFieldMetadataEligibleForFieldsWidget';
 export * from './isFieldMetadataNumericKind';
 export * from './isFieldMetadataSelectKind';
 export * from './isFieldMetadataTextKind';
+export * from './isFieldMetadataTypeDisplayable';
+export * from './isFieldMetadataTypeFilterable';
+export * from './isFieldMetadataTypeSortable';
